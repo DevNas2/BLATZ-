@@ -18,21 +18,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <!-- 01. CONFIGURATION PUBLICITAIRE ADSTERRA : ne pas mélanger les clés -->
-    <script>
-        /* Publicité principale : bannière 320 x 50 */
-        const ADSTERRA_TOP = {
-            key: '76f5803619b67c0e9bdbaf47aec52a69',
-            src: 'https://bauval.org/22/76f5803619b67c0e9bdbaf47aec52a69'
-        };
-
-        /* Publicité après soumission : format 300 x 250 */
-        const ADSTERRA_AFTER_SUBMIT = {
-            key: 'a7e9ef116873e6527fc7a4ee0daf8be2',
-            src: 'https://bauval.org/22/a7e9ef116873e6527fc7a4ee0daf8be2'
-        };
-    </script>
-
     <!-- 02. STYLES : toute la présentation est regroupée ici -->
     <style>
         :root {
@@ -133,10 +118,11 @@
         .text-link { color: var(--green); border: 0; background: none; font-size: .78rem; font-weight: 750; }
         .ad-wrap {
             display: flex; justify-content: center; align-items: center; overflow: hidden;
-            min-height: 66px; margin: 15px auto; padding: 7px;
+            width: 100%; min-height: 66px; margin: 15px auto; padding: 8px 4px;
             background: rgba(17,24,39,.75); border: 1px solid var(--border); border-radius: 13px;
         }
         .ad-wrap.ad-large { min-height: 260px; }
+        .ad-wrap iframe { max-width: 100%; border: 0; display: block; margin: 0 auto; }
         .popular-row { display: flex; gap: 11px; overflow-x: auto; scrollbar-width: none; padding: 1px 1px 7px; }
         .popular-row::-webkit-scrollbar, .category-row::-webkit-scrollbar { display: none; }
         .popular-card {
@@ -304,7 +290,18 @@
             </div>
 
             <!-- 04-A. ADSTERRA : emplacement publicitaire principal 320x50 -->
-            <div class="ad-wrap" id="adsterra-top-slot"></div>
+            <div class="ad-wrap" id="adsterra-top-slot">
+                <script>
+                  atOptions = {
+                    'key' : '76f5803619b67c0e9bdbaf47aec52a69',
+                    'format' : 'iframe',
+                    'height' : 50,
+                    'width' : 320,
+                    'params' : {}
+                  };
+                </script>
+                <script data-cfasync="false" src="https://bauval.org/22/76f5803619b67c0e9bdbaf47aec52a69"></script>
+            </div>
 
             <div class="section-head">
                 <h2><i class="fa-solid fa-fire" style="color:var(--gold);margin-right:6px"></i>Les plus populaires</h2>
@@ -387,7 +384,18 @@
                 <div class="profile-line"><i class="fa-solid fa-database"></i><span>Les groupes sont synchronisés et sauvegardés hors ligne.</span></div>
             </div>
             <!-- 07-A. ADSTERRA : emplacement publicitaire profil 300x250 -->
-            <div class="ad-wrap ad-large" id="adsterra-profile-slot" style="margin-top:18px"></div>
+            <div class="ad-wrap ad-large" id="adsterra-profile-slot" style="margin-top:18px">
+                <script>
+                  atOptions = {
+                    'key' : 'a7e9ef116873e6527fc7a4ee0daf8be2',
+                    'format' : 'iframe',
+                    'height' : 250,
+                    'width' : 300,
+                    'params' : {}
+                  };
+                </script>
+                <script data-cfasync="false" src="https://bauval.org/22/a7e9ef116873e6527fc7a4ee0daf8be2"></script>
+            </div>
         </section>
     </main>
 
@@ -407,7 +415,18 @@
             <div id="successAdContainer" style="display:none">
                 <p style="color:var(--green);font-weight:850;text-align:center;margin:6px 0 14px"><i class="fa-solid fa-circle-check"></i> Proposition envoyée avec succès !</p>
                 <!-- 08-A. ADSTERRA : publicité après soumission 300x250 -->
-                <div class="ad-wrap ad-large" id="adsterra-after-submit"></div>
+                <div class="ad-wrap ad-large" id="adsterra-after-submit">
+                    <script>
+                      atOptions = {
+                        'key' : 'a7e9ef116873e6527fc7a4ee0daf8be2',
+                        'format' : 'iframe',
+                        'height' : 250,
+                        'width' : 300,
+                        'params' : {}
+                      };
+                    </script>
+                    <script data-cfasync="false" src="https://bauval.org/22/a7e9ef116873e6527fc7a4ee0daf8be2"></script>
+                </div>
                 <button class="submit-btn" onclick="closeModal('addModal')">Fermer</button>
             </div>
         </div>
@@ -442,37 +461,6 @@
     const SUPABASE_URL = 'https://sfxamqoacoczxczgvocn.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_34Quu1yFLtyCrhu5-hNqyA_NQyOPtgh';
     const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    /* 10-A2. CHARGEMENT ISOLÉ DES BANNIÈRES ADSTERRA */
-    function renderAdsterraBanner(containerId, key, width, height, forceReload) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-        if (container.dataset.loaded === '1' && !forceReload) return;
-
-        container.innerHTML = '';
-        const sandboxIframe = document.createElement('iframe');
-        sandboxIframe.width = String(width);
-        sandboxIframe.height = String(height);
-        sandboxIframe.style.width = width + 'px';
-        sandboxIframe.style.height = height + 'px';
-        sandboxIframe.style.maxWidth = '100%';
-        sandboxIframe.style.border = '0';
-        sandboxIframe.style.overflow = 'hidden';
-        sandboxIframe.setAttribute('scrolling', 'no');
-        sandboxIframe.setAttribute('frameborder', '0');
-        sandboxIframe.setAttribute('loading', 'lazy');
-
-        const adDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden;display:flex;align-items:center;justify-content:center;}</style></head><body><script>atOptions={'key':'${key}','format':'iframe','height':${height},'width':${width},'params':{}};<\/script><script src="https://bauval.org/22/${key}"><\/script></body></html>`;
-
-        sandboxIframe.srcdoc = adDoc;
-        container.appendChild(sandboxIframe);
-        container.dataset.loaded = '1';
-    }
-
-    function initAdsterraSlots() {
-        if (!navigator.onLine) return;
-        renderAdsterraBanner('adsterra-top-slot', ADSTERRA_TOP.key, 320, 50, false);
-    }
 
     /* 10-B. ÉTAT DE L'APPLICATION & CLÉS DE CACHE */
     const CACHE_GROUPS_KEY = 'blatz_groups_cache_v1';
@@ -575,7 +563,7 @@
         if (name === 'favorites') renderFavorites();
         if (name === 'explore') renderExplorer();
         if (name === 'canal12') renderCanal12();
-        if (name === 'profile') { updateCacheStatusUI(); renderAdsterraBanner('adsterra-profile-slot', ADSTERRA_AFTER_SUBMIT.key, 300, 250, true); }
+        if (name === 'profile') updateCacheStatusUI();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function closeModal(id) { document.getElementById(id).classList.remove('show'); }
@@ -933,7 +921,6 @@
         compressedImageBase64 = '';
         document.getElementById('groupForm').style.display = 'none';
         document.getElementById('successAdContainer').style.display = 'block';
-        renderAdsterraBanner('adsterra-after-submit', ADSTERRA_AFTER_SUBMIT.key, 300, 250, true);
         document.getElementById('addModalTitle').textContent = targetCanal12 ? 'Ajouté à CANAL 12' : 'Merci pour ta proposition';
         loadGroups();
     }
@@ -972,7 +959,6 @@ Annuaire BLATZ : https://devnas2.github.io/BLATZ-/`;
     /* 10-M. ÉCOUTEURS RÉSEAU & DÉMARRAGE */
     window.addEventListener('online', () => {
         updateCacheStatusUI();
-        initAdsterraSlots();
         showToast('Connexion rétablie · Synchronisation...');
         loadGroups();
     });
@@ -982,7 +968,6 @@ Annuaire BLATZ : https://devnas2.github.io/BLATZ-/`;
     });
 
     initPwa();
-    initAdsterraSlots();
     saveFavorites();
     updateCacheStatusUI();
     loadGroups();
