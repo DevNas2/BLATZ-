@@ -821,12 +821,19 @@
         try { queue = JSON.parse(localStorage.getItem(PENDING_CLICKS_KEY) || '[]'); }
         catch (_) { queue = []; }
         if (!queue.length) return;
-        localStorage.removeItem(PENDING_CLICKS_KEY);
+
+        const remaining = [];
         for (const id of queue) {
-            const group = allGroups.find(item => String(item.id) === String(id));
-            if (group) {
-                await _supabase.from('groups').update({ clicks: Number(group.clicks || 0) }).eq('id', group.id);
+            const { error } = await _supabase.rpc('increment_group_clicks', { p_group_id: String(id) });
+            if (error) {
+                console.warn('Clic conservé en attente :', error.message);
+                remaining.push(id);
             }
+        }
+        if (remaining.length) {
+            localStorage.setItem(PENDING_CLICKS_KEY, JSON.stringify(remaining));
+        } else {
+            localStorage.removeItem(PENDING_CLICKS_KEY);
         }
     }
     async function trackClick(groupId) {
@@ -839,7 +846,7 @@
             queuePendingClick(groupId);
             return;
         }
-        const { error } = await _supabase.from('groups').update({ clicks: group.clicks }).eq('id', groupId);
+        const { error } = await _supabase.rpc('increment_group_clicks', { p_group_id: String(groupId) });
         if (error) {
             console.warn('Compteur mis en attente :', error.message);
             queuePendingClick(groupId);
