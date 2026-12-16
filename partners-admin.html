@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b11">
+<title>Administration partenaires · BLAZT</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#080b11;--surface:#111827;--surface2:#172033;--green:#25d366;--text:#f8fafc;--muted:#94a3b8;--border:rgba(148,163,184,.15);--red:#ef4444}
+*{box-sizing:border-box}body{margin:0;padding:20px 14px 50px;background:radial-gradient(ellipse at 50% -15%,rgba(37,211,102,.12),transparent 36%),var(--bg);color:var(--text);font-family:Arial,sans-serif}
+main{max-width:760px;margin:auto}.brand{font-weight:950;font-size:1.45rem;letter-spacing:1px}.brand span{color:var(--green)}header{display:flex;justify-content:space-between;align-items:center;margin:4px 0 25px}a{color:var(--green);text-decoration:none}.panel{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:17px;margin:13px 0}h1{font-size:1.45rem;margin:7px 0}p{color:var(--muted);font-size:.88rem;line-height:1.5}.field{margin:13px 0}.field label{display:block;color:var(--muted);font-size:.78rem;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:white;font:inherit}.field textarea{min-height:80px;resize:vertical}button{border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer}.primary{background:var(--green);color:#04130a;width:100%}.secondary{background:var(--surface2);color:white}.danger{background:rgba(239,68,68,.15);color:#fca5a5}.hidden{display:none!important}.message{padding:10px;border-radius:10px;background:var(--surface2);color:var(--muted);font-size:.82rem;margin-top:10px}.partner{border:1px solid var(--border);border-radius:13px;padding:13px;margin:10px 0}.partner h3{margin:0 0 6px}.partner small{color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.actions button{font-size:.76rem}.status{display:inline-block;padding:4px 8px;border-radius:20px;background:var(--surface2);font-size:.7rem;color:var(--muted)}.top-actions{display:flex;gap:8px;align-items:center}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">BLA<span>ZT</span></div><a href="./index.html">← Retour au site</a></header>
+<section class="panel" id="loginPanel">
+<div style="color:var(--green);font-size:.72rem;font-weight:800;letter-spacing:1px">ESPACE PRIVÉ</div>
+<h1>Administration des partenaires</h1>
+<p>Connecte-toi avec le PIN administrateur. Le code est vérifié par une fonction sécurisée côté serveur.</p>
+<div class="field"><label for="pin">Code PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="32" placeholder="PIN administrateur"></div>
+<button class="primary" id="loginBtn" onclick="login()">Se connecter</button>
+<div class="message" id="loginMessage">L'accès est réservé à l'administrateur de BLAZT.</div>
+</section>
+
+<section class="hidden" id="dashboard">
+<div class="panel">
+<div class="top-actions" style="justify-content:space-between"><div><div style="color:var(--green);font-size:.72rem;font-weight:800">TABLEAU DE BORD</div><h1>Gérer les partenaires</h1></div><button class="secondary" onclick="logout()">Déconnexion</button></div>
+<p>Ajoute un partenaire après votre accord sur WhatsApp. Seuls les partenaires approuvés sont visibles sur le site public.</p>
+</div>
+<div class="panel">
+<h2 id="formTitle" style="font-size:1.05rem">Ajouter un partenaire</h2>
+<input type="hidden" id="partnerId">
+<div class="field"><label for="name">Nom de l'application / du service *</label><input id="name" maxlength="90" placeholder="Ex. Application partenaire"></div>
+<div class="field"><label for="description">Description</label><textarea id="description" maxlength="400" placeholder="Présente brièvement le partenaire"></textarea></div>
+<div class="field"><label for="appUrl">Lien de l'application *</label><input id="appUrl" type="url" placeholder="https://..."></div>
+<div class="field"><label for="logoUrl">Lien du logo (facultatif)</label><input id="logoUrl" type="url" placeholder="https://..."></div>
+<div class="field"><label for="status">Publication</label><select id="status"><option value="approved">Approuvé et visible</option><option value="pending">En attente</option><option value="suspended">Suspendu</option><option value="rejected">Refusé</option></select></div>
+<button class="primary" id="saveBtn" onclick="savePartner()">Enregistrer</button>
+<button class="secondary hidden" id="cancelEdit" style="width:100%;margin-top:8px" onclick="resetForm()">Annuler la modification</button>
+<div class="message" id="formMessage">Les changements sont enregistrés dans la table dédiée « partners ».</div>
+</div>
+<div class="panel">
+<h2 style="font-size:1.05rem">Partenaires enregistrés</h2>
+<div id="partnersList"><p>Chargement...</p></div>
+</div>
+</section>
+</main>
+<script>
+const SUPABASE_URL='https://sfxamqoacoczxczgvocn.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_34Quu1yFLtyCrhu5-hNqyA_NQyOPtgh';
+const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const FUNCTION_URL=SUPABASE_URL+'/functions/v1/blazt-partners';
+let adminToken=sessionStorage.getItem('blazt_admin_token')||'';
+function message(id,text){document.getElementById(id).textContent=text}
+async function api(action,payload={}){
+ const response=await fetch(FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(adminToken||SUPABASE_ANON_KEY),'apikey':SUPABASE_ANON_KEY},body:JSON.stringify({action,...payload})});
+ const result=await response.json().catch(()=>({error:'Réponse serveur illisible'}));
+ if(!response.ok)throw new Error(result.error||'Erreur serveur');
+ return result;
+}
+async function login(){
+ const btn=document.getElementById('loginBtn');btn.disabled=true;btn.textContent='Vérification...';
+ try{const result=await api('login',{pin:document.getElementById('pin').value});adminToken=result.token;sessionStorage.setItem('blazt_admin_token',adminToken);document.getElementById('loginPanel').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');await loadPartners();}
+ catch(e){message('loginMessage',e.message);document.getElementById('pin').value='';}
+ finally{btn.disabled=false;btn.textContent='Se connecter'}
+}
+function logout(){adminToken='';sessionStorage.removeItem('blazt_admin_token');document.getElementById('dashboard').classList.add('hidden');document.getElementById('loginPanel').classList.remove('hidden')}
+function resetForm(){['partnerId','name','description','appUrl','logoUrl'].forEach(id=>document.getElementById(id).value='');document.getElementById('status').value='approved';document.getElementById('formTitle').textContent='Ajouter un partenaire';document.getElementById('cancelEdit').classList.add('hidden');}
+async function savePartner(){
+ const payload={id:document.getElementById('partnerId').value||null,name:document.getElementById('name').value.trim(),description:document.getElementById('description').value.trim(),app_url:document.getElementById('appUrl').value.trim(),logo_url:document.getElementById('logoUrl').value.trim()||null,status:document.getElementById('status').value};
+ if(!payload.name||!payload.app_url){message('formMessage','Le nom et le lien sont obligatoires.');return}
+ try{new URL(payload.app_url);if(payload.logo_url)new URL(payload.logo_url)}catch(_){message('formMessage','Vérifie les liens saisis.');return}
+ const btn=document.getElementById('saveBtn');btn.disabled=true;
+ try{await api('save',{partner:payload});resetForm();message('formMessage','Partenaire enregistré.');await loadPartners()}
+ catch(e){message('formMessage',e.message)}
+ finally{btn.disabled=false}
+}
+async function loadPartners(){
+ const box=document.getElementById('partnersList');box.innerHTML='<p>Chargement...</p>';
+ try{const {partners}=await api('list');if(!partners.length){box.innerHTML='<p>Aucun partenaire enregistré.</p>';return}
+ box.innerHTML=partners.map(p=>`<article class="partner"><h3>${esc(p.name)}</h3><small><span class="status">${esc(p.status)}</span> · ${esc(p.app_url)}</small><p>${esc(p.description||'Sans description')}</p><div class="actions"><button class="secondary" onclick="editPartner('${p.id}')">Modifier</button><button class="secondary" onclick="setStatus('${p.id}','approved')">Approuver</button><button class="secondary" onclick="setStatus('${p.id}','suspended')">Suspendre</button><button class="danger" onclick="deletePartner('${p.id}')">Supprimer</button></div></article>`).join('');
+ window.partnerRows=partners;
+ }catch(e){box.innerHTML='<p>'+esc(e.message)+'</p>'}
+}
+function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function editPartner(id){const p=(window.partnerRows||[]).find(x=>x.id===id);if(!p)return;document.getElementById('partnerId').value=p.id;document.getElementById('name').value=p.name;document.getElementById('description').value=p.description||'';document.getElementById('appUrl').value=p.app_url;document.getElementById('logoUrl').value=p.logo_url||'';document.getElementById('status').value=p.status;document.getElementById('formTitle').textContent='Modifier le partenaire';document.getElementById('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+async function setStatus(id,status){try{const p=(window.partnerRows||[]).find(x=>x.id===id);await api('save',{partner:{...p,status}});await loadPartners()}catch(e){alert(e.message)}}
+async function deletePartner(id){if(!confirm('Supprimer définitivement ce partenaire ?'))return;try{await api('delete',{id});await loadPartners()}catch(e){alert(e.message)}}
+if(adminToken){document.getElementById('loginPanel').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');loadPartners().catch(()=>logout())}
+</script>
+</body></html>

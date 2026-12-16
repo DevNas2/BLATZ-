@@ -186,7 +186,7 @@
         .profile-badge.offline { background: rgba(245,158,11,.15); color: #fcd34d; }
         .bottom-nav {
             position: fixed; z-index: 100; left: 0; right: 0; bottom: 0;
-            display: grid; grid-template-columns: repeat(4,1fr); gap: 2px;
+            display: grid; grid-template-columns: repeat(5,1fr); gap: 2px;
             padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
             background: rgba(8,11,17,.95); border-top: 1px solid var(--border);
             backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
@@ -230,9 +230,22 @@
             width: max-content; max-width: calc(100% - 30px); text-align: center;
         }
         .toast.show { opacity: 1; transform: translate(-50%,0); }
+
+        .partner-grid { display:grid; gap:11px; margin-top:13px; }
+        .partner-card { padding:14px; border:1px solid var(--border); border-radius:16px; background:linear-gradient(145deg,rgba(20,29,45,.98),rgba(17,24,39,.98)); }
+        .partner-head { display:flex; align-items:center; gap:11px; }
+        .partner-logo { width:52px; height:52px; flex:0 0 52px; display:grid; place-items:center; overflow:hidden; border-radius:14px; background:#1f2937; color:var(--green); font-size:1.25rem; }
+        .partner-logo img { width:100%; height:100%; object-fit:cover; }
+        .partner-name { font-weight:850; font-size:.95rem; overflow-wrap:anywhere; }
+        .partner-description { color:#cbd5e1; font-size:.82rem; line-height:1.5; margin:11px 0; overflow-wrap:anywhere; }
+        .partner-actions { display:flex; gap:8px; }
+        .partner-open { min-height:42px; flex:1; display:flex; align-items:center; justify-content:center; gap:7px; background:var(--green); color:#04130a; border-radius:10px; text-decoration:none; font-size:.82rem; font-weight:850; }
+        .partner-contact { display:flex; width:100%; min-height:44px; justify-content:center; align-items:center; gap:8px; margin-top:14px; border:1px solid rgba(37,211,102,.35); border-radius:11px; color:var(--green); background:rgba(37,211,102,.08); text-decoration:none; font-weight:850; font-size:.83rem; }
+        .partner-note { color:var(--muted); font-size:.76rem; line-height:1.5; margin-top:9px; }
+
         @media (min-width: 700px) {
             .app-shell { border-left: 1px solid rgba(148,163,184,.06); border-right: 1px solid rgba(148,163,184,.06); }
-            .bottom-nav { left: 50%; right: auto; width: min(620px, calc(100% - 32px)); transform: translateX(-50%); bottom: 14px; border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+            .bottom-nav { left: 50%; right: auto; width: min(680px, calc(100% - 32px)); transform: translateX(-50%); bottom: 14px; border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
             body { padding-bottom: 105px; }
         }
     </style>
@@ -245,7 +258,7 @@
         <div class="brand">BLA<span>ZT</span></div>
         <div class="topbar-actions">
             <button class="install-pill" id="topbarInstallBtn" onclick="promptPwaInstall()"><i class="fa-solid fa-download"></i> Installer</button>
-            <button class="icon-btn" aria-label="Partager BLATZ" onclick="openCommunityShareModal()"><i class="fa-solid fa-share-nodes"></i></button>
+            <button class="icon-btn" aria-label="Partager BLAZT" onclick="openCommunityShareModal()"><i class="fa-solid fa-share-nodes"></i></button>
             <button class="icon-btn" aria-label="Proposer un groupe" onclick="openAddModal()"><i class="fa-solid fa-plus"></i></button>
         </div>
     </header>
@@ -339,16 +352,32 @@
             </div>
         </section>
 
+
+        <!-- ECRAN PARTENAIRES -->
+        <section class="screen" id="screen-partners">
+            <div class="eyebrow">Collaborations sélectionnées</div>
+            <h1>Nos partenaires</h1>
+            <p class="subtext">Découvre les applications et services qui collaborent avec BLAZT.</p>
+            <div class="partner-grid" id="partners-list">
+                <div class="empty-state">Chargement des partenaires...</div>
+            </div>
+            <a class="partner-contact" href="https://wa.me/2250503303968?text=Bonjour%20BLAZT%2C%20je%20souhaite%20devenir%20partenaire%20et%20discuter%20d%E2%80%99une%20collaboration." target="_blank" rel="noopener">
+                <i class="fa-brands fa-whatsapp"></i> Devenir partenaire
+            </a>
+            <p class="partner-note">Chaque collaboration est étudiée avant publication. Les partenaires sont ajoutés uniquement après validation par l'équipe BLAZT.</p>
+        </section>
+
         <!-- 07. ÉCRAN PROFIL / INFORMATIONS -->
         <section class="screen" id="screen-profile">
-            <div class="eyebrow">Espace BLATZ</div>
+            <div class="eyebrow">Espace BLAZT</div>
             <h1>Ton espace</h1>
             <p class="subtext">Quelques raccourcis pour utiliser l'annuaire et gérer l'application.</p>
             <div class="profile-card">
                 <button class="profile-line" id="profileInstallLine" style="width:100%;background:none;border:0;text-align:left" onclick="promptPwaInstall()"><i class="fa-solid fa-mobile-screen-button"></i><span id="profileInstallLabel">Installer l'application BLAZT</span><span class="profile-badge" id="profileInstallBadge">PWA</span></button>
                 <button class="profile-line" style="width:100%;background:none;border:0;text-align:left" onclick="openAddModal()"><i class="fa-solid fa-circle-plus"></i><span>Proposer un groupe ou une chaîne</span></button>
-                <button class="profile-line" style="width:100%;background:none;border:0;text-align:left" onclick="openCommunityShareModal()"><i class="fa-solid fa-share-nodes"></i><span>Faire connaître BLATZ</span></button>
+                <button class="profile-line" style="width:100%;background:none;border:0;text-align:left" onclick="openCommunityShareModal()"><i class="fa-solid fa-share-nodes"></i><span>Faire connaître BLAZT</span></button>
                 <button class="profile-line" style="width:100%;background:none;border:0;text-align:left" onclick="showScreen('favorites')"><i class="fa-solid fa-bookmark"></i><span>Voir mes favoris enregistrés</span></button>
+                <a class="profile-line" href="./partners-admin.html" style="text-decoration:none"><i class="fa-solid fa-shield-halved"></i><span>Administration des partenaires</span><span class="profile-badge">Privé</span></a>
                 <button class="profile-line" style="width:100%;background:none;border:0;text-align:left" onclick="syncCacheNow()"><i class="fa-solid fa-rotate"></i><span id="cacheStatusText">Cache hors ligne actif</span><span class="profile-badge" id="networkBadge">En ligne</span></button>
                 <div class="profile-line"><i class="fa-solid fa-database"></i><span>Les groupes sont synchronisés et sauvegardés hors ligne.</span></div>
             </div>
@@ -403,7 +432,7 @@
     <!-- 08-B. MODALE : PARTAGE -->
     <div class="modal" id="shareModal" role="dialog" aria-modal="true">
         <div class="modal-box">
-            <div class="modal-head"><span id="shareTitle">Partager BLATZ</span><button class="close-btn" onclick="closeModal('shareModal')">&times;</button></div>
+            <div class="modal-head"><span id="shareTitle">Partager BLAZT</span><button class="close-btn" onclick="closeModal('shareModal')">&times;</button></div>
             <div class="share-preview" id="sharePreview"></div>
             <div class="share-buttons">
                 <button class="share-wa" onclick="executeWaShare()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
@@ -418,6 +447,7 @@
     <button class="nav-item active" data-screen="home" onclick="showScreen('home',this)"><i class="fa-solid fa-house"></i><span>Accueil</span></button>
     <button class="nav-item" data-screen="explore" onclick="showScreen('explore',this)"><i class="fa-solid fa-compass"></i><span>Explorer</span></button>
     <button class="nav-item" data-screen="favorites" onclick="showScreen('favorites',this)"><i class="fa-regular fa-bookmark"></i><span>Favoris</span></button>
+    <button class="nav-item" data-screen="partners" onclick="showScreen('partners',this)"><i class="fa-solid fa-handshake"></i><span>Partenaires</span></button>
     <button class="nav-item" data-screen="profile" onclick="showScreen('profile',this)"><i class="fa-regular fa-user"></i><span>Profil</span></button>
 </nav>
 <div class="toast" id="toast"></div>
@@ -508,6 +538,7 @@
         if (name === 'favorites') renderFavorites();
         if (name === 'explore') renderExplorer();
         if (name === 'profile') updateCacheStatusUI();
+        if (name === 'partners') loadPartners();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function closeModal(id) { document.getElementById(id).classList.remove('show'); }
@@ -847,19 +878,19 @@
 
     /* 10-L. PARTAGE DU SITE ET DES GROUPES */
     function openCommunityShareModal() {
-        activeShareText = `👋 Découvre BLATZ, l'annuaire pour trouver des groupes et chaînes WhatsApp.
+        activeShareText = `👋 Découvre BLAZT, l'annuaire pour trouver des groupes et chaînes WhatsApp.
 Explore les communautés et partage tes propres découvertes !
 
 🔗 https://devnas2.github.io/BLATZ-/`;
-        document.getElementById('shareTitle').textContent = 'Faire connaître BLATZ';
+        document.getElementById('shareTitle').textContent = 'Faire connaître BLAZT';
         document.getElementById('sharePreview').textContent = activeShareText;
         document.getElementById('shareModal').classList.add('show');
     }
     function openGroupShareModal(name, link) {
-        activeShareText = `🔥 Découvre "${name}" sur BLATZ !
+        activeShareText = `🔥 Découvre "${name}" sur BLAZT !
 
 Lien WhatsApp : ${link}
-Annuaire BLATZ : https://devnas2.github.io/BLATZ-/`;
+Annuaire BLAZT : https://devnas2.github.io/BLATZ-/`;
         document.getElementById('shareTitle').textContent = 'Partager ce groupe';
         document.getElementById('sharePreview').textContent = activeShareText;
         document.getElementById('shareModal').classList.add('show');
@@ -874,6 +905,36 @@ Annuaire BLATZ : https://devnas2.github.io/BLATZ-/`;
         } catch (_) {
             showToast('Copie non disponible sur ce navigateur.');
         }
+    }
+
+
+    /* PARTENAIRES : lecture publique limitée aux partenaires approuvés par RLS */
+    async function loadPartners() {
+        const container = document.getElementById('partners-list');
+        if (!container) return;
+        const { data, error } = await _supabase.from('partners')
+            .select('id,name,description,app_url,logo_url')
+            .eq('status', 'approved').order('created_at', { ascending: false });
+        if (error) {
+            console.warn('Chargement partenaires indisponible :', error.message);
+            container.innerHTML = '<div class="empty-state">Les partenaires ne sont pas disponibles pour le moment.</div>';
+            return;
+        }
+        if (!data || !data.length) {
+            container.innerHTML = '<div class="empty-state"><i class="fa-solid fa-handshake"></i><br>Nos premiers partenaires seront bientôt présentés ici.</div>';
+            return;
+        }
+        container.innerHTML = data.map(partner => {
+            const logo = partner.logo_url
+                ? `<img src="${escapeHtml(partner.logo_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+                : '<i class="fa-solid fa-cubes"></i>';
+            return `<article class="partner-card">
+                <div class="partner-head"><div class="partner-logo">${logo}</div>
+                    <div class="partner-name">${escapeHtml(partner.name)}</div></div>
+                <p class="partner-description">${escapeHtml(partner.description || 'Partenaire officiel de BLAZT.')}</p>
+                <div class="partner-actions"><a class="partner-open" href="${escapeHtml(partner.app_url)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Découvrir</a></div>
+            </article>`;
+        }).join('');
     }
 
     /* 10-M. ÉCOUTEURS RÉSEAU & DÉMARRAGE */
