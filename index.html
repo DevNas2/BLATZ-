@@ -242,6 +242,34 @@
         .partner-open { min-height:42px; flex:1; display:flex; align-items:center; justify-content:center; gap:7px; background:var(--green); color:#04130a; border-radius:10px; text-decoration:none; font-size:.82rem; font-weight:850; }
         .partner-contact { display:flex; width:100%; min-height:44px; justify-content:center; align-items:center; gap:8px; margin-top:14px; border:1px solid rgba(37,211,102,.35); border-radius:11px; color:var(--green); background:rgba(37,211,102,.08); text-decoration:none; font-weight:850; font-size:.83rem; }
         .partner-note { color:var(--muted); font-size:.76rem; line-height:1.5; margin-top:9px; }
+        .partner-application {
+            margin-top:22px; padding:17px; border:1px solid var(--border);
+            border-radius:18px; background:linear-gradient(145deg,rgba(20,29,45,.98),rgba(17,24,39,.98));
+        }
+        .partner-application h2 { margin-top:7px; font-size:1.18rem; }
+        .partner-application .subtext { margin-bottom:16px; }
+        .partner-application .form-group { margin-bottom:14px; }
+        .partner-application .form-group label { color:#d5deea; font-weight:700; }
+        .partner-application .form-group small {
+            display:block; margin-top:6px; color:var(--muted); font-size:.72rem; line-height:1.4;
+        }
+        .partner-application input[type="file"] { padding:9px; font-size:.78rem; }
+        .partner-application input[type="file"]::file-selector-button {
+            margin-right:9px; padding:8px 10px; border:0; border-radius:8px;
+            background:#263247; color:white; font-weight:750;
+        }
+        #partner-submit-btn {
+            width:100%; min-height:47px; padding:11px 14px; border:0; border-radius:11px;
+            background:var(--green); color:#04130a; font-weight:900;
+        }
+        #partner-submit-btn:disabled { opacity:.6; cursor:wait; }
+        #partner-form-message { min-height:18px; margin-top:11px; font-size:.8rem; line-height:1.45; }
+        #partner-whatsapp-contact { margin-top:13px; padding:12px; border-radius:12px; background:rgba(37,211,102,.08); }
+        #partner-whatsapp-contact p { color:#d5deea; font-size:.82rem; line-height:1.45; }
+        .partner-type { display:inline-flex; margin-top:8px; padding:4px 8px; border-radius:20px;
+            color:var(--green); background:rgba(37,211,102,.1); font-size:.68rem; font-weight:800; }
+        .partner-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin:10px 0; }
+        .partner-gallery img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:9px; border:1px solid var(--border); }
 
         @media (min-width: 700px) {
             .app-shell { border-left: 1px solid rgba(148,163,184,.06); border-right: 1px solid rgba(148,163,184,.06); }
@@ -352,20 +380,140 @@
             </div>
         </section>
 
+<!-- ECRAN PARTENAIRES -->
+<section class="screen" id="screen-partners">
 
-        <!-- ECRAN PARTENAIRES -->
-        <section class="screen" id="screen-partners">
-            <div class="eyebrow">Collaborations sélectionnées</div>
-            <h1>Nos partenaires</h1>
-            <p class="subtext">Découvre les applications et services qui collaborent avec BLAZT.</p>
-            <div class="partner-grid" id="partners-list">
-                <div class="empty-state">Chargement des partenaires...</div>
+    <div class="eyebrow">Collaborations sélectionnées</div>
+    <h1>Nos partenaires</h1>
+
+    <p class="subtext">
+        Découvre les applications et services qui collaborent avec BLAZT.
+    </p>
+
+    <!-- LISTE DES PARTENAIRES VALIDÉS -->
+    <div class="partner-grid" id="partners-list">
+        <div class="empty-state">Chargement des partenaires...</div>
+    </div>
+
+    <!-- DEVENIR PARTENAIRE -->
+    <div class="partner-application">
+
+        <div class="eyebrow">Rejoindre BLAZT</div>
+        <h2>Devenir partenaire</h2>
+
+        <p class="subtext">
+            Présente ton projet et propose une collaboration avec BLAZT.
+            Chaque candidature est examinée avant publication.
+        </p>
+
+        <form id="partner-application-form">
+
+            <div class="form-group">
+                <label for="partner-content-type">Type de projet</label>
+                <select id="partner-content-type" name="content_type" required>
+                    <option value="">Choisir une catégorie</option>
+                    <option value="Application">Application</option>
+                    <option value="Site web">Site web</option>
+                    <option value="Communauté">Communauté</option>
+                    <option value="Service">Service</option>
+                    <option value="Autre">Autre</option>
+                </select>
             </div>
-            <a class="partner-contact" href="https://wa.me/2250503303968?text=Bonjour%20BLAZT%2C%20je%20souhaite%20devenir%20partenaire%20et%20discuter%20d%E2%80%99une%20collaboration." target="_blank" rel="noopener">
-                <i class="fa-brands fa-whatsapp"></i> Devenir partenaire
+
+            <div class="form-group">
+                <label for="partner-name">Nom du projet</label>
+                <input
+                    type="text"
+                    id="partner-name"
+                    name="name"
+                    maxlength="90"
+                    placeholder="Nom de ton projet"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="partner-url">Lien du site ou de l'application</label>
+                <input
+                    type="url"
+                    id="partner-url"
+                    name="app_url"
+                    placeholder="https://exemple.com"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="partner-description">Description du projet</label>
+                <textarea
+                    id="partner-description"
+                    name="description"
+                    maxlength="400"
+                    rows="4"
+                    placeholder="Présente ton projet en quelques mots..."
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="partner-logo">Logo du projet</label>
+                <input
+                    type="file"
+                    id="partner-logo"
+                    name="logo"
+                    accept="image/jpeg,image/png,image/webp"
+                    required
+                >
+                <small>Image JPG, PNG ou WEBP. Maximum 5 Mo.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="partner-gallery">Images de présentation</label>
+                <input
+                    type="file"
+                    id="partner-gallery"
+                    name="gallery"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                >
+                <small>Jusqu'à 5 images. Maximum 5 Mo par image.</small>
+            </div>
+
+            <button type="submit" id="partner-submit-btn">
+                Envoyer ma candidature
+            </button>
+
+            <p id="partner-form-message" role="status"></p>
+
+        </form>
+
+        <!-- CONTACT WHATSAPP APRÈS CANDIDATURE -->
+        <div id="partner-whatsapp-contact" hidden>
+            <p>
+                Ta candidature a bien été envoyée !
+                Contacte maintenant BLAZT pour discuter des modalités.
+            </p>
+
+            <a
+                id="partner-whatsapp-link"
+                class="partner-contact"
+                href="https://wa.me/2250503303968"
+                target="_blank"
+                rel="noopener"
+            >
+                <i class="fa-brands fa-whatsapp"></i>
+                Discuter avec BLAZT
             </a>
-            <p class="partner-note">Chaque collaboration est étudiée avant publication. Les partenaires sont ajoutés uniquement après validation par l'équipe BLAZT.</p>
-        </section>
+        </div>
+
+    </div>
+
+    <p class="partner-note">
+        Chaque collaboration est étudiée avant publication.
+        Seuls les partenaires approuvés par l'équipe BLAZT
+        apparaissent publiquement.
+    </p>
+
+</section>
 
         <!-- 07. ÉCRAN PROFIL / INFORMATIONS -->
         <section class="screen" id="screen-profile">
@@ -908,33 +1056,220 @@ Annuaire BLAZT : https://devnas2.github.io/BLATZ-/`;
     }
 
 
-    /* PARTENAIRES : lecture publique limitée aux partenaires approuvés par RLS */
+    /* =========================================================
+       10-L2. PARTENAIRES BLAZT
+       Affichage public + candidatures + stockage des images
+       ========================================================= */
+
+    const PARTNER_FUNCTION_URL = SUPABASE_URL + '/functions/v1/blazt-partners';
+
+    /* Afficher uniquement les partenaires approuvés */
     async function loadPartners() {
         const container = document.getElementById('partners-list');
         if (!container) return;
-        const { data, error } = await _supabase.from('partners')
-            .select('id,name,description,app_url,logo_url')
-            .eq('status', 'approved').order('created_at', { ascending: false });
+
+        const { data, error } = await _supabase
+            .from('partners')
+            .select('id,name,description,app_url,logo_url,content_type,gallery_urls')
+            .eq('status', 'approved')
+            .order('created_at', { ascending: false });
+
         if (error) {
             console.warn('Chargement partenaires indisponible :', error.message);
             container.innerHTML = '<div class="empty-state">Les partenaires ne sont pas disponibles pour le moment.</div>';
             return;
         }
-        if (!data || !data.length) {
+
+        if (!data || data.length === 0) {
             container.innerHTML = '<div class="empty-state"><i class="fa-solid fa-handshake"></i><br>Nos premiers partenaires seront bientôt présentés ici.</div>';
             return;
         }
+
         container.innerHTML = data.map(partner => {
+            const safeName = escapeHtml(partner.name || 'Partenaire');
             const logo = partner.logo_url
-                ? `<img src="${escapeHtml(partner.logo_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+                ? `<img src="${escapeHtml(partner.logo_url)}" alt="Logo ${safeName}" loading="lazy" referrerpolicy="no-referrer">`
                 : '<i class="fa-solid fa-cubes"></i>';
+
+            const gallery = Array.isArray(partner.gallery_urls)
+                ? partner.gallery_urls.slice(0, 5).filter(url =>
+                    typeof url === 'string' && /^https?:\/\//i.test(url)
+                )
+                : [];
+
+            const galleryMarkup = gallery.length
+                ? `<div class="partner-gallery">${gallery.map((url, index) =>
+                    `<img src="${escapeHtml(url)}" alt="Image ${index + 1} de ${safeName}" loading="lazy" referrerpolicy="no-referrer">`
+                ).join('')}</div>`
+                : '';
+
             return `<article class="partner-card">
-                <div class="partner-head"><div class="partner-logo">${logo}</div>
-                    <div class="partner-name">${escapeHtml(partner.name)}</div></div>
+                <div class="partner-head">
+                    <div class="partner-logo">${logo}</div>
+                    <div>
+                        <div class="partner-name">${safeName}</div>
+                        <span class="partner-type">${escapeHtml(partner.content_type || 'Partenaire')}</span>
+                    </div>
+                </div>
                 <p class="partner-description">${escapeHtml(partner.description || 'Partenaire officiel de BLAZT.')}</p>
-                <div class="partner-actions"><a class="partner-open" href="${escapeHtml(partner.app_url)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Découvrir</a></div>
+                ${galleryMarkup}
+                <div class="partner-actions">
+                    <a class="partner-open" href="${escapeHtml(partner.app_url)}" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Découvrir
+                    </a>
+                </div>
             </article>`;
         }).join('');
+    }
+
+    /* Télécharger une image dans le bucket public partner-assets */
+    async function uploadPartnerAsset(file) {
+        const extensions = {
+            'image/jpeg': 'jpg',
+            'image/png': 'png',
+            'image/webp': 'webp'
+        };
+        const extension = extensions[file.type];
+
+        if (!extension) {
+            throw new Error('Format non accepté. Utilise JPG, PNG ou WEBP.');
+        }
+        if (file.size > 5 * 1024 * 1024) {
+            throw new Error('Chaque image doit faire 5 Mo maximum.');
+        }
+
+        const path = 'partner-submissions/' + crypto.randomUUID() + '.' + extension;
+        const { error } = await _supabase.storage
+            .from('partner-assets')
+            .upload(path, file, {
+                contentType: file.type,
+                cacheControl: '3600',
+                upsert: false
+            });
+
+        if (error) {
+            throw new Error('Erreur pendant le téléchargement : ' + error.message);
+        }
+
+        const { data } = _supabase.storage.from('partner-assets').getPublicUrl(path);
+        if (!data || !data.publicUrl) {
+            throw new Error('Impossible de récupérer le lien de cette image.');
+        }
+        return data.publicUrl;
+    }
+
+    /* Envoyer une candidature, puis proposer le contact WhatsApp */
+    const partnerApplicationForm = document.getElementById('partner-application-form');
+
+    if (partnerApplicationForm) {
+        partnerApplicationForm.addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const form = this;
+            const message = document.getElementById('partner-form-message');
+            const button = document.getElementById('partner-submit-btn');
+            const whatsappBox = document.getElementById('partner-whatsapp-contact');
+            const whatsappLink = document.getElementById('partner-whatsapp-link');
+            const logoInput = document.getElementById('partner-logo');
+            const galleryInput = document.getElementById('partner-gallery');
+
+            const name = document.getElementById('partner-name').value.trim();
+            const contentType = document.getElementById('partner-content-type').value;
+            const appUrl = document.getElementById('partner-url').value.trim();
+            const description = document.getElementById('partner-description').value.trim();
+            const logoFile = logoInput.files[0];
+            const galleryFiles = Array.from(galleryInput.files || []);
+
+            const setMessage = (text, isError = false) => {
+                message.textContent = text;
+                message.style.color = isError ? '#f87171' : 'var(--green)';
+            };
+
+            if (button.disabled) return;
+            whatsappBox.hidden = true;
+            setMessage('');
+
+            try {
+                if (!navigator.onLine) throw new Error('Une connexion Internet est nécessaire.');
+                if (!name || name.length > 90) throw new Error('Vérifie le nom du projet.');
+                if (!contentType) throw new Error('Choisis le type de ton projet.');
+
+                let parsedUrl;
+                try {
+                    parsedUrl = new URL(appUrl);
+                } catch (_) {
+                    throw new Error('Ajoute une adresse de site valide.');
+                }
+                if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+                    throw new Error('Le lien doit commencer par http:// ou https://.');
+                }
+                if (!logoFile) throw new Error('Ajoute le logo de ton projet.');
+                if (galleryFiles.length > 5) throw new Error('Tu peux ajouter 5 images maximum.');
+
+                for (const file of [logoFile, ...galleryFiles]) {
+                    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+                        throw new Error('Format non accepté. Utilise JPG, PNG ou WEBP.');
+                    }
+                    if (file.size > 5 * 1024 * 1024) {
+                        throw new Error('Chaque image doit faire 5 Mo maximum.');
+                    }
+                }
+
+                button.disabled = true;
+                button.textContent = 'Envoi en cours...';
+
+                setMessage('Téléchargement du logo...');
+                const logoUrl = await uploadPartnerAsset(logoFile);
+                const galleryUrls = [];
+
+                for (let i = 0; i < galleryFiles.length; i++) {
+                    setMessage(`Téléchargement des images (${i + 1}/${galleryFiles.length})...`);
+                    galleryUrls.push(await uploadPartnerAsset(galleryFiles[i]));
+                }
+
+                setMessage('Enregistrement de la candidature...');
+                const response = await fetch(PARTNER_FUNCTION_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SUPABASE_ANON_KEY
+                    },
+                    body: JSON.stringify({
+                        action: 'submit',
+                        name,
+                        content_type: contentType,
+                        app_url: appUrl,
+                        description,
+                        logo_url: logoUrl,
+                        gallery_urls: galleryUrls
+                    })
+                });
+
+                let result;
+                try {
+                    result = await response.json();
+                } catch (_) {
+                    throw new Error('Réponse serveur invalide. Réessaie plus tard.');
+                }
+                if (!response.ok || !result.success) {
+                    throw new Error(result.error || 'Impossible d’enregistrer la candidature.');
+                }
+
+                setMessage('Candidature envoyée avec succès. Elle attend maintenant la validation de BLAZT.');
+                const whatsappMessage = 'Bonjour BLAZT, je viens de soumettre une candidature de partenariat pour ' + name + '. Je souhaite discuter des modalités de collaboration.';
+                whatsappLink.href = 'https://wa.me/2250503303968?text=' + encodeURIComponent(whatsappMessage);
+                whatsappBox.hidden = false;
+                form.reset();
+                showToast('Candidature enregistrée avec succès !');
+
+            } catch (error) {
+                console.error('Erreur candidature partenaire :', error);
+                setMessage(error.message || 'Une erreur est survenue. Réessaie.', true);
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Envoyer ma candidature';
+            }
+        });
     }
 
     /* 10-M. ÉCOUTEURS RÉSEAU & DÉMARRAGE */
