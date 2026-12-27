@@ -984,44 +984,67 @@
         reader.readAsDataURL(file);
     }
 
-    /* 10-K. SOUMISSION D'UN GROUPE : conserve la table groups d'origine */
+    /* 10-K. SOUMISSION MODÉRÉE D'UN GROUPE */
     async function addNewGroup() {
         if (!navigator.onLine) {
-            showToast('Connexion internet requise pour publier un lien.');
+            showToast('Connexion internet requise pour envoyer une proposition.');
             return;
         }
         const name = document.getElementById('groupName').value.trim();
         const category = document.getElementById('groupCategory').value;
         const link = document.getElementById('groupLink').value.trim();
         const description = document.getElementById('groupDesc').value.trim();
-        if (!name || !link || !description) { showToast('Remplis le nom, le lien et la description.'); return; }
-        if (!/^https:\/\/(chat\.whatsapp\.com|whatsapp\.com|www\.whatsapp\.com|whatsapp\.net)\//i.test(link)) {
-            showToast('Ajoute un lien WhatsApp valide.'); return;
+
+        if (!name || !link || !description) {
+            showToast('Remplis le nom, le lien et la description.');
+            return;
         }
-        const recordId = Date.now();
-        const record = {
-            id: recordId, name, category, link, description,
-            image: compressedImageBase64, clicks: 0
-        };
+        if (name.length > 120 || description.length > 4000) {
+            showToast('Le nom ou la description est trop long.');
+            return;
+        }
+        if (!['Groupe', 'Chaîne', 'Communauté'].includes(category)) {
+            showToast('Catégorie non valide.');
+            return;
+        }
+        if (!/^https:\/\/(chat\.whatsapp\.com|whatsapp\.com|www\.whatsapp\.com|whatsapp\.net)\//i.test(link)) {
+            showToast('Ajoute un lien WhatsApp valide.');
+            return;
+        }
+
         const button = document.getElementById('btnPublish');
         button.disabled = true;
         button.textContent = 'Envoi en cours...';
-        const { error } = await _supabase.from('groups').insert([record]);
-        button.disabled = false;
-        button.textContent = 'Envoyer la proposition';
-        if (error) { showToast('Erreur Supabase : ' + error.message); return; }
 
+        try {
+            const { error } = await _supabase.from('group_submissions').insert([{
+                name,
+                category,
+                link,
+                description,
+                image: compressedImageBase64 || null,
+                status: 'pending'
+            }]);
 
-        document.getElementById('groupName').value = '';
-        document.getElementById('groupLink').value = '';
-        document.getElementById('groupDesc').value = '';
-        document.getElementById('groupImageFile').value = '';
-        document.getElementById('previewImg').style.display = 'none';
-        compressedImageBase64 = '';
-        document.getElementById('groupForm').style.display = 'none';
-        document.getElementById('successAdContainer').style.display = 'block';
-        document.getElementById('addModalTitle').textContent = 'Merci pour ta proposition';
-        loadGroups();
+            if (error) throw error;
+
+            document.getElementById('groupName').value = '';
+            document.getElementById('groupLink').value = '';
+            document.getElementById('groupDesc').value = '';
+            document.getElementById('groupImageFile').value = '';
+            document.getElementById('previewImg').style.display = 'none';
+            compressedImageBase64 = '';
+            document.getElementById('groupForm').style.display = 'none';
+            document.getElementById('successAdContainer').style.display = 'block';
+            document.getElementById('addModalTitle').textContent = 'Proposition envoyée';
+            showToast('Proposition envoyée pour validation.');
+        } catch (error) {
+            console.error('Erreur proposition groupe :', error);
+            showToast('Impossible d’envoyer la proposition. Réessaie plus tard.');
+        } finally {
+            button.disabled = false;
+            button.textContent = 'Envoyer la proposition';
+        }
     }
 
     /* 10-L. PARTAGE DU SITE ET DES GROUPES */
