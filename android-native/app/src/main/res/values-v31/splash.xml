@@ -1,0 +1,11 @@
+<resources>
+    <style name="AppTheme" parent="AppThemeBase">
+        <item name="android:windowSplashScreenBackground">#090B14</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/blazt_splash</item>
+    </style>
+    <style name="AppThemeLight" parent="AppThemeLightBase">
+        <item name="android:windowSplashScreenBackground">#090B14</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/blazt_splash</item>
+    </style>
+</resources>
+

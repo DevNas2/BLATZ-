@@ -1,4 +1,4 @@
-const CACHE_NAME = "blatz-shell-v3";
+const CACHE_NAME = "blatz-shell-free-v1";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
@@ -52,3 +52,4 @@ self.addEventListener("fetch", event => {
     }))
   );
 });
+

@@ -1,0 +1,4 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/blazt_mark">
+    <target android:name="front" android:animation="@animator/mark_appear"/>
+    <target android:name="side" android:animation="@animator/mark_appear"/>
+</animated-vector>
