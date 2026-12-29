@@ -331,7 +331,7 @@
             </div>
 
             <div class="section-head">
-                <h2><i class="fa-solid fa-fire" style="color:var(--gold);margin-right:6px"></i>Les plus populaires</h2>
+                <h2><i class="fa-solid fa-fire" style="color:var(--gold);margin-right:6px"></i>Sélection du catalogue</h2>
                 <button class="text-link" onclick="showScreen('explore')">Tout voir</button>
             </div>
             <div class="popular-row" id="popular-list">
@@ -877,7 +877,7 @@
                     <div class="avatar">${imageMarkup(group)}</div>
                     <div style="min-width:0">
                         <div class="popular-name">${escapeHtml(group.name || 'Sans nom')}</div>
-                        <div class="tiny-muted">${Number(group.clicks || 0)} vues · ${index === 0 ? '★ Populaire' : 'À découvrir'}</div>
+                        <div class="tiny-muted">${Number(group.clicks || 0)} vues · ${index === 0 ? 'Sélection' : 'À découvrir'}</div>
                     </div>
                 </div>
                 <button class="join-btn" style="width:100%;border:0" onclick="openGroupLink('${escapeHtml(group.id)}')"><i class="fa-brands fa-whatsapp"></i> Voir le groupe</button>
@@ -1336,5 +1336,6 @@ Annuaire BLAZT : https://devnas2.github.io/BLATZ-/`;
 </script>
 </body>
 </html>
+
 
 

@@ -109,5 +109,6 @@ Contact officiel blaztstudio1@gmail.com.
 - La compilation Gradle complète reste à vérifier avec le SDK 35. Le téléchargement du SDK a échoué dans cet environnement.
 - Aucun appareil Android connecté pour un test de lancement. Aucun test de charge ou de restauration réalisé.
 
-SHA-256 de l’APK de test : 3B8FA475C43AAC9129AA6B414E34FC06A3497DB85FDBE484DA0A4FB5EA53BDD0
+SHA-256 de l’APK de test : 50BD9AFCA411082716BC72BABACACE3A300544F3A0738CB510D482AC3176F740
+
 

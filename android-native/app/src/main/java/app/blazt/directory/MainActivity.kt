@@ -236,13 +236,10 @@ class MainActivity : Activity() {
         }
         body.addView(categories)
         stackAction(body, "＋  Proposer un groupe") { groupForm() }
-        section("Populaires", "Les liens les plus consultés")
         if (loading) body.addView(text("Synchronisation…", 14, false, palette.muted))
         if (error.isNotEmpty()) retry(error) { refresh() }
-        groups.sortedByDescending { it.clicks }.take(3).forEach { groupCard(body, it) }
-        if (groups.isEmpty() && !loading) body.addView(text("Aucun groupe disponible.", 15, false, palette.muted))
         section("À découvrir", "Une sélection de l’annuaire")
-        groups.sortedBy { it.name.lowercase() }.take(3).forEach { groupCard(body, it) }
+        groups.take(3).forEach { groupCard(body, it) }
         section("Partenaires", "Les collaborations BLAZT")
         partners.take(2).forEach { partnerCard(body, it) }
         if (partners.isEmpty()) body.addView(text("Consulte les partenaires de BLAZT.", 15, false, palette.muted))
@@ -603,6 +600,7 @@ class MainActivity : Activity() {
     }
     private fun toast(s: String) { Toast.makeText(this, s, Toast.LENGTH_SHORT).show() }
 }
+
 
 
 
