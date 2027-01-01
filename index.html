@@ -11,7 +11,7 @@
          ========================================================= -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#080b11">
+    <meta name="theme-color" content="#090b14">
     <title>BLAZT - Découvre les communautés WhatsApp</title>
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -21,12 +21,12 @@
     <!-- 02. STYLES : toute la présentation est regroupée ici -->
     <style>
         :root {
-            --bg: #080b11;
+            --bg: #090b14;
             --surface: #111827;
             --surface-2: #172033;
-            --green: #25d366;
+            --green: #8b5cf6;
             --purple: #8b5cf6;
-            --blue: #00c8df;
+            --blue: #2583ff;
             --text: #f8fafc;
             --muted: #94a3b8;
             --border: rgba(148,163,184,.14);
@@ -40,7 +40,7 @@
         body {
             min-height: 100vh;
             background:
-                radial-gradient(ellipse at 50% -15%, rgba(37,211,102,.12), transparent 36%),
+                radial-gradient(ellipse at 50% -15%, rgba(139,92,246,.12), transparent 36%),
                 var(--bg);
             color: var(--text);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
@@ -96,7 +96,7 @@
         .hero:after {
             content: ""; position: absolute; width: 190px; height: 190px;
             right: -65px; top: -85px; border-radius: 50%;
-            background: rgba(37,211,102,.13); filter: blur(2px);
+            background: rgba(139,92,246,.13); filter: blur(2px);
         }
         .hero h1, .hero p, .hero .hero-actions { position: relative; z-index: 1; }
         .hero h1 { max-width: 360px; font-size: 1.8rem; }
@@ -133,7 +133,7 @@
         .avatar {
             width: 43px; height: 43px; flex: 0 0 43px; border-radius: 50%;
             display: grid; place-items: center; overflow: hidden;
-            color: var(--green); background: #1f2937; border: 1px solid rgba(37,211,102,.6);
+            color: var(--green); background: #1f2937; border: 1px solid rgba(139,92,246,.6);
         }
         .avatar img { width: 100%; height: 100%; object-fit: cover; }
         .popular-name { font-size: .84rem; font-weight: 800; max-width: 125px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -145,7 +145,7 @@
             color: white; background: var(--surface); border: 1px solid var(--border);
             border-radius: 14px; outline: none;
         }
-        .search-field input:focus { border-color: rgba(37,211,102,.65); }
+        .search-field input:focus { border-color: rgba(139,92,246,.65); }
         .category-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 1px 0 8px; }
         .cat-btn {
             white-space: nowrap; border: 1px solid var(--border); color: var(--muted);
@@ -172,7 +172,7 @@
             width: 44px; min-height: 43px; display: grid; place-items: center;
             color: white; background: #263247; border: 1px solid var(--border); border-radius: 11px;
         }
-        .small-action.saved { color: var(--green); border-color: rgba(37,211,102,.5); }
+        .small-action.saved { color: var(--green); border-color: rgba(139,92,246,.5); }
         .empty-state { text-align: center; padding: 30px 18px; color: var(--muted); background: var(--surface); border: 1px dashed var(--border); border-radius: 16px; }
         .empty-state i { font-size: 1.7rem; color: var(--green); margin-bottom: 10px; }
         .profile-card { padding: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 17px; margin-top: 15px; }
@@ -181,7 +181,7 @@
         .profile-line i { width: 22px; color: var(--green); text-align: center; }
         .profile-badge {
             margin-left: auto; padding: 3px 9px; border-radius: 20px; font-size: .7rem; font-weight: 800;
-            background: rgba(37,211,102,.14); color: var(--green);
+            background: rgba(139,92,246,.14); color: var(--green);
         }
         .profile-badge.offline { background: rgba(245,158,11,.15); color: #fcd34d; }
         .bottom-nav {
@@ -196,7 +196,7 @@
             color: #8290a4; background: none; border: 0; border-radius: 12px; font-size: .65rem; font-weight: 750;
         }
         .nav-item i { font-size: 1.08rem; }
-        .nav-item.active { color: var(--green); background: rgba(37,211,102,.09); }
+        .nav-item.active { color: var(--green); background: rgba(139,92,246,.09); }
         .modal {
             display: none; position: fixed; inset: 0; z-index: 300;
             background: rgba(0,0,0,.82); padding: 15px; overflow-y: auto;
@@ -240,7 +240,7 @@
         .partner-description { color:#cbd5e1; font-size:.82rem; line-height:1.5; margin:11px 0; overflow-wrap:anywhere; }
         .partner-actions { display:flex; gap:8px; }
         .partner-open { min-height:42px; flex:1; display:flex; align-items:center; justify-content:center; gap:7px; background:var(--green); color:#04130a; border-radius:10px; text-decoration:none; font-size:.82rem; font-weight:850; }
-        .partner-contact { display:flex; width:100%; min-height:44px; justify-content:center; align-items:center; gap:8px; margin-top:14px; border:1px solid rgba(37,211,102,.35); border-radius:11px; color:var(--green); background:rgba(37,211,102,.08); text-decoration:none; font-weight:850; font-size:.83rem; }
+        .partner-contact { display:flex; width:100%; min-height:44px; justify-content:center; align-items:center; gap:8px; margin-top:14px; border:1px solid rgba(139,92,246,.35); border-radius:11px; color:var(--green); background:rgba(139,92,246,.08); text-decoration:none; font-weight:850; font-size:.83rem; }
         .partner-note { color:var(--muted); font-size:.76rem; line-height:1.5; margin-top:9px; }
         .partner-application {
             margin-top:22px; padding:17px; border:1px solid var(--border);
@@ -264,10 +264,10 @@
         }
         #partner-submit-btn:disabled { opacity:.6; cursor:wait; }
         #partner-form-message { min-height:18px; margin-top:11px; font-size:.8rem; line-height:1.45; }
-        #partner-whatsapp-contact { margin-top:13px; padding:12px; border-radius:12px; background:rgba(37,211,102,.08); }
+        #partner-whatsapp-contact { margin-top:13px; padding:12px; border-radius:12px; background:rgba(139,92,246,.08); }
         #partner-whatsapp-contact p { color:#d5deea; font-size:.82rem; line-height:1.45; }
         .partner-type { display:inline-flex; margin-top:8px; padding:4px 8px; border-radius:20px;
-            color:var(--green); background:rgba(37,211,102,.1); font-size:.68rem; font-weight:800; }
+            color:var(--green); background:rgba(139,92,246,.1); font-size:.68rem; font-weight:800; }
         .partner-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin:10px 0; }
         .partner-gallery img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:9px; border:1px solid var(--border); }
 
@@ -283,7 +283,7 @@
 
     <!-- 03. EN-TÊTE GLOBAL -->
     <header class="topbar">
-        <div class="brand">BLA<span>ZT</span></div>
+        <div class="brand"><img src="./icon.svg" alt="" style="width:32px;height:32px;vertical-align:middle"> BLA<span>ZT</span></div>
         <div class="topbar-actions">
             <button class="install-pill" id="topbarInstallBtn" onclick="promptPwaInstall()"><i class="fa-solid fa-download"></i> Installer</button>
             <button class="icon-btn" aria-label="Partager BLAZT" onclick="openCommunityShareModal()"><i class="fa-solid fa-share-nodes"></i></button>
@@ -302,7 +302,7 @@
         <section class="screen active" id="screen-home">
             <div class="hero">
                 <div class="eyebrow">Ton annuaire WhatsApp</div>
-                <h1>Découvre ta prochaine communauté.</h1>
+                <h1>Annuaire WhatsApp.</h1>
                 <p>Explore les groupes et chaînes, trouve ceux qui t'intéressent et rejoins-les en quelques secondes.</p>
                 <div class="hero-actions">
                     <button class="primary-btn" onclick="showScreen('explore')"><i class="fa-solid fa-compass"></i> Explorer</button>
@@ -331,7 +331,7 @@
             </div>
 
             <div class="section-head">
-                <h2><i class="fa-solid fa-fire" style="color:var(--gold);margin-right:6px"></i>Les plus populaires</h2>
+                <h2><i class="fa-solid fa-fire" style="color:var(--gold);margin-right:6px"></i>Sélection du catalogue</h2>
                 <button class="text-link" onclick="showScreen('explore')">Tout voir</button>
             </div>
             <div class="popular-row" id="popular-list">
@@ -594,7 +594,6 @@
 <nav class="bottom-nav" aria-label="Navigation principale">
     <button class="nav-item active" data-screen="home" onclick="showScreen('home',this)"><i class="fa-solid fa-house"></i><span>Accueil</span></button>
     <button class="nav-item" data-screen="explore" onclick="showScreen('explore',this)"><i class="fa-solid fa-compass"></i><span>Explorer</span></button>
-    <button class="nav-item" data-screen="favorites" onclick="showScreen('favorites',this)"><i class="fa-regular fa-bookmark"></i><span>Favoris</span></button>
     <button class="nav-item" data-screen="partners" onclick="showScreen('partners',this)"><i class="fa-solid fa-handshake"></i><span>Partenaires</span></button>
     <button class="nav-item" data-screen="profile" onclick="showScreen('profile',this)"><i class="fa-regular fa-user"></i><span>Profil</span></button>
 </nav>
@@ -612,10 +611,23 @@
     const CACHE_TIME_KEY = 'blatz_groups_cache_time_v1';
     const PENDING_CLICKS_KEY = 'blatz_pending_clicks_v1';
     let allGroups = [];
+    let homeLoading = false;
     let currentCategory = 'Tous';
     let compressedImageBase64 = '';
     let activeShareText = '';
     let favorites = loadFavorites();
+    let favoriteSnapshots = {};
+    try { favoriteSnapshots = JSON.parse(localStorage.getItem('blatz_favorite_snapshots') || '{}'); } catch (_) {}
+    let exploreRows = [], exploreKey = '', exploreMore = false, exploreLoading = false, exploreError = '';
+    let exploreRequest = 0, exploreTimer; 
+    const PAGE_SIZE = 20;
+    function findGroup(id) {
+        return exploreRows.find(g => String(g.id) === String(id)) ||
+            allGroups.find(g => String(g.id) === String(id)) || favoriteSnapshots[String(id)];
+    }
+    function saveSnapshots() {
+        try { localStorage.setItem('blatz_favorite_snapshots', JSON.stringify(favoriteSnapshots)); } catch (_) {}
+    }
     let deferredInstallPrompt = null;
 
     /* 10-C. OUTILS GÉNÉRAUX & CACHE LOCAL */
@@ -683,7 +695,7 @@
         const target = document.getElementById('screen-' + name);
         if (target) target.classList.add('active');
         document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.screen === name));
-        if (name === 'favorites') renderFavorites();
+        if (name === 'favorites') { renderFavorites(); if (navigator.onLine) hydrateFavorites(); }
         if (name === 'explore') renderExplorer();
         if (name === 'profile') updateCacheStatusUI();
         if (name === 'partners') loadPartners();
@@ -691,6 +703,8 @@
     }
     function closeModal(id) { document.getElementById(id).classList.remove('show'); }
     function openAddModal(defaultSection) {
+        showToast('La proposition de groupe nécessite un compte. Connexion Google indisponible pour le moment.');
+        return;
         document.getElementById('groupForm').style.display = 'block';
         document.getElementById('successAdContainer').style.display = 'none';
         document.getElementById('addModalTitle').textContent = 'Proposer un lien WhatsApp';
@@ -772,13 +786,13 @@
                 <div class="group-head">
                     <div class="avatar">${imageMarkup(group)}</div>
                     <div class="group-info">
-                        <div class="group-name">${name}</div>
+                        <button class="group-name" style="border:0;background:none;color:inherit;text-align:left" data-id="${escapeHtml(group.id)}" onclick="openGroupLink(this.dataset.id)">${name}</button>
                         <div class="group-category">${category} · ${Number(group.clicks || 0)} vue(s)</div>
                     </div>
                 </div>
                 <p class="group-description">${description}</p>
                 <div class="group-actions">
-                    <a class="join-btn" href="${escapeHtml(link)}" target="_blank" rel="noopener" onclick="trackClick('${escapeHtml(group.id)}')"><i class="fa-brands fa-whatsapp"></i> Rejoindre</a>
+                    <button class="join-btn" data-id="${escapeHtml(group.id)}" onclick="prepareInvite(this)">Rejoindre</button>
                     <button class="small-action ${saved ? 'saved' : ''}" aria-label="Favori" onclick="toggleFavorite('${escapeHtml(group.id)}')"><i class="fa-${saved ? 'solid' : 'regular'} fa-bookmark"></i></button>
                     <button class="small-action" aria-label="Partager" onclick="openGroupShareModal('${escapeHtml(group.name || '')}','${escapeHtml(group.link || '')}')"><i class="fa-solid fa-share-nodes"></i></button>
                 </div>
@@ -790,63 +804,64 @@
         const key = String(id);
         if (favorites.some(item => String(item) === key)) {
             favorites = favorites.filter(item => String(item) !== key);
+            delete favoriteSnapshots[key];
             showToast('Retiré des favoris');
         } else {
-            favorites.push(id);
+            const group = findGroup(key);
+            if (!group) return;
+            favorites.push(key);
+            favoriteSnapshots[key] = group;
             showToast('Ajouté aux favoris');
         }
-        saveFavorites();
-        renderExplorer();
-        renderHomeGroups();
-        renderFavorites();
+        saveFavorites(); saveSnapshots();
+        renderExplorer(); renderHomeGroups(); renderFavorites();
     }
     function renderFavorites() {
-        const items = allGroups.filter(group => favorites.some(id => String(id) === String(group.id)));
-        document.getElementById('favorite-count').textContent = `${items.length} élément${items.length > 1 ? 's' : ''}`;
+        const items = favorites.map(id => favoriteSnapshots[String(id)] || findGroup(id)).filter(Boolean);
+        document.getElementById('favorite-count').textContent = items.length + ' élément(s)';
         document.getElementById('favorite-groups').innerHTML = items.length
-            ? items.map(groupCard).join('')
-            : '<div class="empty-state"><i class="fa-regular fa-bookmark"></i><br>Tu n’as pas encore de favoris.<br><small>Enregistre un groupe depuis Explorer.</small></div>';
+            ? items.map(groupCard).join('') : '<div class="empty-state">Aucun favori enregistré.</div>';
         document.getElementById('stat-favorites').textContent = favorites.length;
+    }
+    async function hydrateFavorites() {
+        const missing = favorites.filter(id => !favoriteSnapshots[String(id)]);
+        for (let i = 0; i < missing.length; i += PAGE_SIZE) {
+            const { data, error } = await _supabase.from('groups')
+                .select('id,name,category,link,description,image,clicks').in('id', missing.slice(i, i + PAGE_SIZE)).limit(PAGE_SIZE);
+            if (error) break;
+            (data || []).forEach(g => { favoriteSnapshots[String(g.id)] = g; });
+        }
+        saveSnapshots(); renderFavorites();
     }
 
     /* 10-F. CHARGEMENT SUPABASE AVEC FALLBACK CACHE HORS LIGNE */
     async function loadGroups(manual = false) {
         updateCacheStatusUI();
         const cached = loadGroupsCache();
-        if (cached.length && !allGroups.length) {
-            allGroups = cached;
+        if (!allGroups.length && cached.length) {
+            favorites.forEach(id => {
+                const g = cached.find(item => String(item.id) === String(id));
+                if (g && !favoriteSnapshots[String(id)]) favoriteSnapshots[String(id)] = g;
+            });
+            saveSnapshots();
+            allGroups = cached.slice(0, PAGE_SIZE);
             renderAllLists();
         }
-        if (!navigator.onLine) {
-            if (!allGroups.length) {
-                const offlineBox = '<div class="empty-state"><i class="fa-solid fa-wifi"></i><br>Tu es hors ligne et aucun groupe n’est encore en cache.</div>';
-                document.getElementById('home-groups').innerHTML = offlineBox;
-                document.getElementById('explore-groups').innerHTML = offlineBox;
-                document.getElementById('popular-list').innerHTML = offlineBox;
-                    } else if (manual) {
-                showToast('Tu es hors ligne · Cache local affiché');
-            }
-            return;
-        }
-        await flushPendingClicks();
-        const { data, error } = await _supabase.from('groups').select('*');
-        if (error) {
-            console.error('Erreur Supabase :', error);
-            if (allGroups.length) {
-                if (manual) showToast('Connexion instable · Cache local affiché');
-                return;
-            }
-            const errorBox = '<div class="empty-state">Impossible de charger les groupes. Vérifie la connexion à Supabase.</div>';
-            document.getElementById('home-groups').innerHTML = errorBox;
-            document.getElementById('explore-groups').innerHTML = errorBox;
-            document.getElementById('popular-list').innerHTML = errorBox;
-            return;
-        }
-        allGroups = data || [];
-        saveGroupsCache(allGroups);
-        renderAllLists();
-        if (manual) showToast('Liste mise à jour');
+        if (!navigator.onLine || homeLoading) return;
+        homeLoading = true;
+        try {
+            const { data, error } = await _supabase.from('groups')
+                .select('id,name,category,link,description,image,clicks')
+                .order('id', { ascending: false }).range(0, PAGE_SIZE - 1);
+            if (error) throw error;
+            allGroups = data || [];
+            saveGroupsCache(allGroups); renderAllLists();
+            if (manual) showToast('Liste mise à jour');
+        } catch (_) {
+            if (manual || !allGroups.length) showToast('Chargement indisponible');
+        } finally { homeLoading = false; }
     }
+
     function syncCacheNow() {
         loadGroups(true);
     }
@@ -863,7 +878,7 @@
                     <div class="avatar">${imageMarkup(group)}</div>
                     <div style="min-width:0">
                         <div class="popular-name">${escapeHtml(group.name || 'Sans nom')}</div>
-                        <div class="tiny-muted">${Number(group.clicks || 0)} vues · ${index === 0 ? '★ Populaire' : 'À découvrir'}</div>
+                        <div class="tiny-muted">${Number(group.clicks || 0)} vues · ${index === 0 ? 'Sélection' : 'À découvrir'}</div>
                     </div>
                 </div>
                 <button class="join-btn" style="width:100%;border:0" onclick="openGroupLink('${escapeHtml(group.id)}')"><i class="fa-brands fa-whatsapp"></i> Voir le groupe</button>
@@ -877,11 +892,31 @@
             : '<div class="empty-state">Aucun groupe disponible pour le moment.</div>';
     }
     function openGroupLink(id) {
-        const group = allGroups.find(item => String(item.id) === String(id));
-        if (group && group.link) {
-            trackClick(id);
-            window.open(group.link, '_blank', 'noopener');
+        const group = findGroup(id);
+        if (!group) return;
+        let dialog = document.getElementById('group-detail-dialog');
+        if (!dialog) {
+            dialog = document.createElement('dialog');
+            dialog.id = 'group-detail-dialog';
+            dialog.style.cssText = 'max-width:min(92vw,480px);border:0;border-radius:18px;padding:16px;';
+            document.body.appendChild(dialog);
         }
+        dialog.innerHTML = '<button type="button" class="small-action" onclick="this.parentElement.close()">Fermer</button>' + groupCard(group);
+        if (!dialog.open) dialog.showModal();
+    }
+    function prepareInvite(button) {
+        const group = findGroup(button.dataset.id);
+        if (!group || !/^https:\/\/(chat\.whatsapp\.com|whatsapp\.com|www\.whatsapp\.com|whatsapp\.net)\//i.test(group.link || '')) {
+            showToast('Lien WhatsApp indisponible'); return;
+        }
+        if (button.dataset.ready !== '1') {
+            button.dataset.ready = '1';
+            button.textContent = 'Ouvrir WhatsApp';
+            showToast('Invitation prête');
+            return;
+        }
+        window.open(group.link, '_blank', 'noopener');
+        trackClick(group.id);
     }
 
     /* 10-H. EXPLORATION ET FILTRES */
@@ -892,16 +927,48 @@
         renderExplorer();
     }
     function renderExplorer() {
-        const query = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
-        const filtered = publicDirectoryGroups().filter(group => {
-            const categoryMatch = currentCategory === 'Tous' || (group.category || '').toLowerCase() === currentCategory.toLowerCase();
-            const text = `${group.name || ''} ${group.category || ''} ${group.description || ''}`.toLowerCase();
-            return categoryMatch && text.includes(query);
-        });
-        document.getElementById('explore-count').textContent = `${filtered.length} résultat${filtered.length > 1 ? 's' : ''}`;
-        document.getElementById('explore-groups').innerHTML = filtered.length
-            ? filtered.map(groupCard).join('')
-            : '<div class="empty-state"><i class="fa-solid fa-magnifying-glass"></i><br>Aucun résultat trouvé.</div>';
+        const screen = document.getElementById('screen-explore');
+        if (!screen || !screen.classList.contains('active')) return;
+        const query = (document.getElementById('searchInput')?.value || '').trim();
+        const key = JSON.stringify([query, currentCategory]);
+        if (key !== exploreKey) {
+            exploreKey = key; exploreRows = []; exploreMore = false; exploreError = '';
+            const ticket = ++exploreRequest;
+            clearTimeout(exploreTimer);
+            exploreTimer = setTimeout(() => fetchExplore(0, query, currentCategory, ticket), 300);
+        }
+        const container = document.getElementById('explore-groups');
+        document.getElementById('explore-count').textContent = exploreRows.length + ' résultat(s) affiché(s)';
+        container.innerHTML = exploreRows.map(groupCard).join('') ||
+            (exploreLoading ? 'Chargement…' : '<div class="empty-state">Aucun résultat affiché.</div>');
+        if (exploreError) {
+            const msg = document.createElement('p'); msg.textContent = exploreError; container.appendChild(msg);
+        }
+        if (exploreMore && !exploreLoading) {
+            const more = document.createElement('button'); more.textContent = 'Afficher la suite';
+            more.className = 'join-btn';
+            more.onclick = () => fetchExplore(exploreRows.length, query, currentCategory, ++exploreRequest);
+            container.appendChild(more);
+        }
+    }
+    async function fetchExplore(offset, query, category, ticket) {
+        if (ticket !== exploreRequest) return;
+        exploreLoading = true; exploreError = '';
+        renderExplorer();
+        let req = _supabase.from('groups').select('id,name,category,link,description,image,clicks')
+            .order('id', { ascending: false }).range(offset, offset + PAGE_SIZE - 1);
+        if (category !== 'Tous') req = req.eq('category', category);
+        const term = query.replace(/[,%()*"\\]/g, ' ').trim().slice(0, 100);
+        if (term) req = req.or(['name','description','category'].map(c => c + '.ilike.%' + term + '%').join(','));
+        const { data, error } = await req;
+        if (ticket !== exploreRequest) return;
+        exploreLoading = false;
+        if (error) exploreError = 'Chargement impossible. Réessaie en ouvrant Explorer.';
+        else {
+            exploreRows = offset ? exploreRows.concat(data || []) : (data || []);
+            exploreMore = (data || []).length === PAGE_SIZE;
+        }
+        renderExplorer();
     }
 
     /* 10-I. COMPTEUR DE CLICS (AVEC FILE D'ATTENTE HORS LIGNE) */
@@ -934,20 +1001,8 @@
         }
     }
     async function trackClick(groupId) {
-        const group = allGroups.find(item => String(item.id) === String(groupId));
-        if (!group) return;
-        group.clicks = Number(group.clicks || 0) + 1;
-        saveGroupsCache(allGroups);
-        renderPopular();
-        if (!navigator.onLine) {
-            queuePendingClick(groupId);
-            return;
-        }
-        const { error } = await _supabase.rpc('increment_group_clicks', { p_group_id: String(groupId) });
-        if (error) {
-            console.warn('Compteur mis en attente :', error.message);
-            queuePendingClick(groupId);
-        }
+        if (!navigator.onLine) return;
+        try { await _supabase.rpc('increment_group_clicks', { p_group_id: String(groupId) }); } catch (_) {}
     }
 
     /* 10-J. APERÇU IMAGE DU FORMULAIRE */
@@ -1087,62 +1142,31 @@ Annuaire BLAZT : https://devnas2.github.io/BLATZ-/`;
     const PARTNER_FUNCTION_URL = SUPABASE_URL + '/functions/v1/blazt-partners';
 
     /* Afficher uniquement les partenaires approuvés */
-    async function loadPartners() {
+    let partnerRows = [], partnerLoadedAt = 0, partnerBusy = false, partnerMore = false;
+    function renderPartners() {
         const container = document.getElementById('partners-list');
-        if (!container) return;
+        const data = partnerRows;
 
-        const { data, error } = await _supabase
-            .from('partners')
-            .select('id,name,description,app_url,logo_url,content_type,gallery_urls')
-            .eq('status', 'approved')
-            .order('created_at', { ascending: false });
-
-        if (error) {
-            console.warn('Chargement partenaires indisponible :', error.message);
-            container.innerHTML = '<div class="empty-state">Les partenaires ne sont pas disponibles pour le moment.</div>';
-            return;
+        if (partnerMore && !partnerBusy) {
+            const button = document.createElement('button'); button.textContent = 'Afficher la suite';
+            button.className = 'join-btn'; button.onclick = () => loadPartners(true); container.appendChild(button);
         }
-
-        if (!data || data.length === 0) {
-            container.innerHTML = '<div class="empty-state"><i class="fa-solid fa-handshake"></i><br>Nos premiers partenaires seront bientôt présentés ici.</div>';
-            return;
-        }
-
-        container.innerHTML = data.map(partner => {
-            const safeName = escapeHtml(partner.name || 'Partenaire');
-            const logo = partner.logo_url
-                ? `<img src="${escapeHtml(partner.logo_url)}" alt="Logo ${safeName}" loading="lazy" referrerpolicy="no-referrer">`
-                : '<i class="fa-solid fa-cubes"></i>';
-
-            const gallery = Array.isArray(partner.gallery_urls)
-                ? partner.gallery_urls.slice(0, 5).filter(url =>
-                    typeof url === 'string' && /^https?:\/\//i.test(url)
-                )
-                : [];
-
-            const galleryMarkup = gallery.length
-                ? `<div class="partner-gallery">${gallery.map((url, index) =>
-                    `<img src="${escapeHtml(url)}" alt="Image ${index + 1} de ${safeName}" loading="lazy" referrerpolicy="no-referrer">`
-                ).join('')}</div>`
-                : '';
-
-            return `<article class="partner-card">
-                <div class="partner-head">
-                    <div class="partner-logo">${logo}</div>
-                    <div>
-                        <div class="partner-name">${safeName}</div>
-                        <span class="partner-type">${escapeHtml(partner.content_type || 'Partenaire')}</span>
-                    </div>
-                </div>
-                <p class="partner-description">${escapeHtml(partner.description || 'Partenaire officiel de BLAZT.')}</p>
-                ${galleryMarkup}
-                <div class="partner-actions">
-                    <a class="partner-open" href="${escapeHtml(partner.app_url)}" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Découvrir
-                    </a>
-                </div>
-            </article>`;
-        }).join('');
+    }
+    async function loadPartners(more = false) {
+        if (partnerBusy) return;
+        if (!more && partnerLoadedAt && Date.now() - partnerLoadedAt < 300000) { renderPartners(); return; }
+        partnerBusy = true;
+        const offset = more ? partnerRows.length : 0;
+        try {
+            const { data, error } = await _supabase.from('partners')
+                .select('id,name,description,app_url,logo_url,content_type,gallery_urls')
+                .eq('status', 'approved').order('created_at', { ascending: false })
+                .order('id', { ascending: true }).range(offset, offset + PAGE_SIZE - 1);
+            if (error) throw error;
+            partnerRows = more ? partnerRows.concat(data || []) : (data || []);
+            partnerMore = (data || []).length === PAGE_SIZE; partnerLoadedAt = Date.now();
+        } catch (_) { showToast('Partenaires indisponibles'); }
+        finally { partnerBusy = false; renderPartners(); }
     }
 
     /* Télécharger une image dans le bucket public partner-assets */
@@ -1311,5 +1335,11 @@ Annuaire BLAZT : https://devnas2.github.io/BLATZ-/`;
     updateCacheStatusUI();
     loadGroups();
 </script>
+<link rel="stylesheet" href="./local-preferences.css">
+<script src="./local-preferences.js"></script>
+<script src="./local-language.js"></script>
 </body>
 </html>
+
+
+

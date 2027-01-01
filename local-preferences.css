@@ -1,0 +1,25 @@
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f5fb;
+  --surface: #ffffff;
+  --surface-2: #e8ebf5;
+  --text: #172039;
+  --muted: #526079;
+  --border: rgba(51, 65, 85, .22);
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+.local-tools { margin: 16px 0; padding: 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.local-tools h2 { font-size: 1.1rem; margin-bottom: 8px; }
+.local-tools p { color: var(--muted); font-size: .9rem; line-height: 1.5; margin: 8px 0; }
+.local-tools label { display: block; margin: 8px 0; }
+.local-tools select, .local-tools button { border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; background: var(--surface-2); color: var(--text); }
+.local-tools .local-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.local-tools input[type="search"] { min-width: 0; max-width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); }
+.local-tools.local-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.local-tools details { padding: 10px 0; }
+.local-tools summary { cursor: pointer; }
+.local-tools a { color: var(--blue); }
+.local-tools button:focus-visible, .local-tools select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
