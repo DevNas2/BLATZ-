@@ -1,5 +1,7 @@
-const CACHE_NAME = "blatz-shell-free-v4";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./local-preferences.css", "./local-preferences.js", "./local-language.js"];
+const CACHE_NAME = "blatz-shell-discovery-v6";
+const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./local-preferences.css", "./local-preferences.js", "./local-language.js", "./discovery.css", "./discovery.js",
+  "./vendor/supabase.js", "./vendor/fontawesome/css/all.min.css",
+  "./vendor/fontawesome/webfonts/fa-solid-900.woff2", "./vendor/fontawesome/webfonts/fa-regular-400.woff2", "./vendor/fontawesome/webfonts/fa-brands-400.woff2"];
 
 self.addEventListener("install", event => {
   event.waitUntil(

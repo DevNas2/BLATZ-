@@ -15,8 +15,8 @@
     <title>BLAZT - Découvre les communautés WhatsApp</title>
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="./vendor/fontawesome/css/all.min.css">
+    <script src="./vendor/supabase.js"></script>
 
     <!-- 02. STYLES : toute la présentation est regroupée ici -->
     <style>
@@ -303,7 +303,7 @@
             <div class="hero">
                 <div class="eyebrow">Ton annuaire WhatsApp</div>
                 <h1>Annuaire WhatsApp.</h1>
-                <p>Explore les groupes et chaînes, trouve ceux qui t'intéressent et rejoins-les en quelques secondes.</p>
+                <p>Consulte les groupes et chaînes WhatsApp et prépare leurs liens d’invitation.</p>
                 <div class="hero-actions">
                     <button class="primary-btn" onclick="showScreen('explore')"><i class="fa-solid fa-compass"></i> Explorer</button>
                     <button class="secondary-btn" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Proposer un lien</button>
@@ -311,25 +311,15 @@
             </div>
 
             <div class="stats-grid">
-                <div class="stat-card"><strong id="stat-groups">—</strong><span>Liens publiés</span></div>
+                <div class="stat-card"><strong id="stat-groups">—</strong><span>Liens affichés</span></div>
                 <div class="stat-card"><strong id="stat-favorites">0</strong><span>Mes favoris</span></div>
                 <div class="stat-card"><strong><i class="fa-solid fa-bolt" style="color:var(--gold)"></i></strong><span>Accès direct</span></div>
             </div>
 
-            <!-- 04-A. ADSTERRA : emplacement publicitaire principal 320x50 -->
-            <div class="ad-wrap" id="adsterra-top-slot">
-                <script>
-                  atOptions = {
-                    'key' : '76f5803619b67c0e9bdbaf47aec52a69',
-                    'format' : 'iframe',
-                    'height' : 50,
-                    'width' : 320,
-                    'params' : {}
-                  };
-                </script>
-                <script data-cfasync="false" src="https://bauval.org/22/76f5803619b67c0e9bdbaf47aec52a69"></script>
-            </div>
-
+            <section class="discovery-section" id="home-categories" hidden>
+                <div class="section-head"><h2>Catégories</h2></div>
+                <div class="discovery-chips" id="category-chips"></div>
+            </section>
             <div class="section-head">
                 <h2><i class="fa-solid fa-fire" style="color:var(--gold);margin-right:6px"></i>Sélection du catalogue</h2>
                 <button class="text-link" onclick="showScreen('explore')">Tout voir</button>
@@ -345,6 +335,20 @@
             <div class="group-list" id="home-groups">
                 <div class="empty-state">Chargement des groupes...</div>
             </div>
+            <section class="discovery-section" id="home-announcements" hidden>
+                <div class="section-head"><h2>Actualités BLAZT</h2><button class="text-link" onclick="showScreen('announcements')">Tout voir</button></div>
+                <div class="announcement-grid" id="announcement-preview"></div>
+            </section>
+            <section class="discovery-section" id="home-partners" hidden>
+                <div class="section-head"><h2>Partenaires</h2><button class="text-link" onclick="showScreen('partners')">Tout voir</button></div>
+                <div class="partner-grid" id="partner-preview"></div>
+            </section>
+        </section>
+        <section class="screen" id="screen-announcements">
+            <button class="text-link" onclick="showScreen('home')">Retour à l’accueil</button>
+            <div class="eyebrow">BLAZT</div><h1>Actualités BLAZT</h1>
+            <div class="announcement-grid" id="announcement-list"></div>
+            <button class="secondary-btn" id="more-announcements" hidden>Afficher la suite</button>
         </section>
 
         <!-- 05. ÉCRAN EXPLORER -->
@@ -529,19 +533,6 @@
                 <button class="profile-line" style="width:100%;background:none;border:0;text-align:left" onclick="syncCacheNow()"><i class="fa-solid fa-rotate"></i><span id="cacheStatusText">Cache hors ligne actif</span><span class="profile-badge" id="networkBadge">En ligne</span></button>
                 <div class="profile-line"><i class="fa-solid fa-database"></i><span>Les groupes sont synchronisés et sauvegardés hors ligne.</span></div>
             </div>
-            <!-- 07-A. ADSTERRA : emplacement publicitaire profil 300x250 -->
-            <div class="ad-wrap ad-large" id="adsterra-profile-slot" style="margin-top:18px">
-                <script>
-                  atOptions = {
-                    'key' : 'a7e9ef116873e6527fc7a4ee0daf8be2',
-                    'format' : 'iframe',
-                    'height' : 250,
-                    'width' : 300,
-                    'params' : {}
-                  };
-                </script>
-                <script data-cfasync="false" src="https://bauval.org/22/a7e9ef116873e6527fc7a4ee0daf8be2"></script>
-            </div>
         </section>
     </main>
 
@@ -559,19 +550,6 @@
             </div>
             <div id="successAdContainer" style="display:none">
                 <p style="color:var(--green);font-weight:850;text-align:center;margin:6px 0 14px"><i class="fa-solid fa-circle-check"></i> Proposition envoyée avec succès !</p>
-                <!-- 08-A. ADSTERRA : publicité après soumission 300x250 -->
-                <div class="ad-wrap ad-large" id="adsterra-after-submit">
-                    <script>
-                      atOptions = {
-                        'key' : 'a7e9ef116873e6527fc7a4ee0daf8be2',
-                        'format' : 'iframe',
-                        'height' : 250,
-                        'width' : 300,
-                        'params' : {}
-                      };
-                    </script>
-                    <script data-cfasync="false" src="https://bauval.org/22/a7e9ef116873e6527fc7a4ee0daf8be2"></script>
-                </div>
                 <button class="submit-btn" onclick="closeModal('addModal')">Fermer</button>
             </div>
         </div>
@@ -787,7 +765,7 @@
                     <div class="avatar">${imageMarkup(group)}</div>
                     <div class="group-info">
                         <button class="group-name" style="border:0;background:none;color:inherit;text-align:left" data-id="${escapeHtml(group.id)}" onclick="openGroupLink(this.dataset.id)">${name}</button>
-                        <div class="group-category">${category} · ${Number(group.clicks || 0)} vue(s)</div>
+                        <div class="group-category">${category} · ${Number(group.clicks || 0)} clic(s)</div>
                     </div>
                 </div>
                 <p class="group-description">${description}</p>
@@ -852,7 +830,7 @@
         try {
             const { data, error } = await _supabase.from('groups')
                 .select('id,name,category,link,description,image,clicks')
-                .order('id', { ascending: false }).range(0, PAGE_SIZE - 1);
+                .order('clicks', { ascending: false, nullsFirst: false }).order('id', { ascending: false }).range(0, PAGE_SIZE - 1);
             if (error) throw error;
             allGroups = data || [];
             saveGroupsCache(allGroups); renderAllLists();
@@ -878,7 +856,7 @@
                     <div class="avatar">${imageMarkup(group)}</div>
                     <div style="min-width:0">
                         <div class="popular-name">${escapeHtml(group.name || 'Sans nom')}</div>
-                        <div class="tiny-muted">${Number(group.clicks || 0)} vues · ${index === 0 ? 'Sélection' : 'À découvrir'}</div>
+                        <div class="tiny-muted">${Number(group.clicks || 0)} clics · ${index === 0 ? 'Sélection' : 'À découvrir'}</div>
                     </div>
                 </div>
                 <button class="join-btn" style="width:100%;border:0" onclick="openGroupLink('${escapeHtml(group.id)}')"><i class="fa-brands fa-whatsapp"></i> Voir le groupe</button>
@@ -912,11 +890,11 @@
         if (button.dataset.ready !== '1') {
             button.dataset.ready = '1';
             button.textContent = 'Ouvrir WhatsApp';
+            trackClick(group.id);
             showToast('Invitation prête');
             return;
         }
         window.open(group.link, '_blank', 'noopener');
-        trackClick(group.id);
     }
 
     /* 10-H. EXPLORATION ET FILTRES */
@@ -943,6 +921,10 @@
             (exploreLoading ? 'Chargement…' : '<div class="empty-state">Aucun résultat affiché.</div>');
         if (exploreError) {
             const msg = document.createElement('p'); msg.textContent = exploreError; container.appendChild(msg);
+            const retry = document.createElement('button');
+            retry.className = 'secondary-btn'; retry.textContent = 'Réessayer';
+            retry.onclick = () => fetchExplore(exploreRows.length, query, currentCategory, ++exploreRequest);
+            container.appendChild(retry);
         }
         if (exploreMore && !exploreLoading) {
             const more = document.createElement('button'); more.textContent = 'Afficher la suite';
@@ -956,11 +938,14 @@
         exploreLoading = true; exploreError = '';
         renderExplorer();
         let req = _supabase.from('groups').select('id,name,category,link,description,image,clicks')
-            .order('id', { ascending: false }).range(offset, offset + PAGE_SIZE - 1);
+            .order('clicks', { ascending: false, nullsFirst: false }).order('id', { ascending: false }).range(offset, offset + PAGE_SIZE - 1);
         if (category !== 'Tous') req = req.eq('category', category);
         const term = query.replace(/[,%()*"\\]/g, ' ').trim().slice(0, 100);
         if (term) req = req.or(['name','description','category'].map(c => c + '.ilike.%' + term + '%').join(','));
-        const { data, error } = await req;
+        let result;
+        try { result = await req; }
+        catch (error) { result = { data: null, error }; }
+        const { data, error } = result;
         if (ticket !== exploreRequest) return;
         exploreLoading = false;
         if (error) exploreError = 'Chargement impossible. Réessaie en ouvrant Explorer.';
@@ -1142,20 +1127,40 @@ Annuaire BLAZT : https://devnas2.github.io/BLATZ-/`;
     const PARTNER_FUNCTION_URL = SUPABASE_URL + '/functions/v1/blazt-partners';
 
     /* Afficher uniquement les partenaires approuvés */
-    let partnerRows = [], partnerLoadedAt = 0, partnerBusy = false, partnerMore = false;
+    let partnerRows = [], partnerLoadedAt = 0, partnerBusy = false, partnerMore = false, partnerError = false;
     function renderPartners() {
         const container = document.getElementById('partners-list');
-        const data = partnerRows;
-
-        if (partnerMore && !partnerBusy) {
-            const button = document.createElement('button'); button.textContent = 'Afficher la suite';
-            button.className = 'join-btn'; button.onclick = () => loadPartners(true); container.appendChild(button);
+        container.replaceChildren();
+        if (!partnerRows.length) {
+            const empty = document.createElement('p');
+            empty.className = 'empty-state';
+            empty.textContent = partnerError ? 'Partenaires indisponibles.' : 'Aucun partenaire disponible pour le moment.';
+            container.append(empty);
+        } else {
+            partnerRows.forEach(partner => container.append(makePartnerCard(partner)));
         }
+        if (partnerMore && !partnerBusy) {
+            const button = document.createElement('button');
+            button.textContent = 'Afficher la suite';
+            button.className = 'join-btn';
+            button.onclick = () => loadPartners(true);
+            container.append(button);
+        }
+        if (partnerError) {
+            const retry = document.createElement('button');
+            retry.className = 'secondary-btn'; retry.textContent = 'Réessayer';
+            retry.onclick = () => loadPartners();
+            container.append(retry);
+        }
+        const preview = document.getElementById('partner-preview');
+        preview.replaceChildren(...partnerRows.slice(0, 3).map(makePartnerCard));
+        document.getElementById('home-partners').hidden = !partnerRows.length;
     }
     async function loadPartners(more = false) {
         if (partnerBusy) return;
         if (!more && partnerLoadedAt && Date.now() - partnerLoadedAt < 300000) { renderPartners(); return; }
         partnerBusy = true;
+        partnerError = false;
         const offset = more ? partnerRows.length : 0;
         try {
             const { data, error } = await _supabase.from('partners')
@@ -1165,7 +1170,7 @@ Annuaire BLAZT : https://devnas2.github.io/BLATZ-/`;
             if (error) throw error;
             partnerRows = more ? partnerRows.concat(data || []) : (data || []);
             partnerMore = (data || []).length === PAGE_SIZE; partnerLoadedAt = Date.now();
-        } catch (_) { showToast('Partenaires indisponibles'); }
+        } catch (_) { partnerError = true; }
         finally { partnerBusy = false; renderPartners(); }
     }
 
@@ -1338,6 +1343,8 @@ Annuaire BLAZT : https://devnas2.github.io/BLATZ-/`;
 <link rel="stylesheet" href="./local-preferences.css">
 <script src="./local-preferences.js"></script>
 <script src="./local-language.js"></script>
+<link rel="stylesheet" href="./discovery.css">
+<script src="./discovery.js"></script>
 </body>
 </html>
 

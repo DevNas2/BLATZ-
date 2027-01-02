@@ -1,0 +1,3 @@
+vendor/** linguist-vendored -whitespace
+vendor/supabase.js -diff
+vendor/fontawesome/css/all.min.css -diff

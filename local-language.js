@@ -20,8 +20,45 @@
     ['Les groupes déjà enregistrés sur cet appareil restent accessibles hors connexion.','Groups saved on this device remain available offline.','Los grupos guardados en este dispositivo siguen disponibles sin conexión.'],
     ['Aucune réponse trouvée.','No answers found.','No se encontraron respuestas.']
   );
+  entries.push(
+    ['Catégories','Categories','Categorías'],
+    ['Actualités BLAZT','BLAZT news','Noticias de BLAZT'],
+    ['Tout voir','View all','Ver todo'],
+    ['Retour à l’accueil','Back to home','Volver al inicio'],
+    ['Réessayer','Retry','Reintentar'],
+    ['Tous','All','Todos'],
+    ['Groupe','Group','Grupo'],
+    ['Chaîne','Channel','Canal'],
+    ['Communauté','Community','Comunidad'],
+    ['Annuaire','Directory','Directorio'],
+    ['Ton annuaire WhatsApp','Your WhatsApp directory','Tu directorio de WhatsApp'],
+    ['Recherche un groupe, une chaîne ou une communauté.','Search for a group, channel or community.','Busca un grupo, canal o comunidad.'],
+    ['Tout voir','View all','Ver todo'],
+    ['Aucun partenaire disponible pour le moment.','No partners are currently available.','No hay socios disponibles por ahora.'],
+    ['Aucun favori enregistré.','No saved favorites.','No hay favoritos guardados.'],
+    ['Chargement des groupes...','Loading groups...','Cargando grupos...'],
+    ['Aucun résultat affiché.','No results to display.','No hay resultados para mostrar.'],
+    ['Aucun groupe disponible pour le moment.','No groups are currently available.','No hay grupos disponibles por ahora.'],
+    ['Voir le groupe','View group','Ver grupo'],
+    ['Proposer un lien WhatsApp','Suggest a WhatsApp link','Proponer un enlace de WhatsApp'],
+    ['Envoyer la proposition','Send suggestion','Enviar propuesta'],
+    ['Nom du groupe / chaîne *','Group / channel name *','Nombre del grupo o canal *'],
+    ["Lien d'invitation WhatsApp *","WhatsApp invitation link *","Enlace de invitación de WhatsApp *"],
+    ['Description *','Description *','Descripción *'],
+    ['Catégorie *','Category *','Categoría *'],
+    ['Image de profil (facultatif)','Profile image (optional)','Imagen de perfil (opcional)'],
+    ['Invitation prête','Invitation ready','Invitación lista'],
+    ['Partager BLAZT','Share BLAZT','Compartir BLAZT'],
+    ['Proposer un groupe','Suggest a group','Proponer un grupo'],
+    ['Nom ou catégorie','Name or category','Nombre o categoría'],
+    ['Rechercher un groupe...','Search groups...','Buscar grupos...'],
+    ['Consulte les groupes et chaînes WhatsApp et prépare leurs liens d’invitation.','Browse WhatsApp groups and channels and prepare their invitation links.','Consulta grupos y canales de WhatsApp y prepara sus enlaces de invitación.'],
+    ['Liens affichés','Displayed links','Enlaces mostrados'],
+    ['Partenaires indisponibles.','Partners are unavailable.','Los socios no están disponibles.']
+  );
   const words = new Map(entries.map(([fr,en,es]) => [fr,{en,es}]));
   const originals = new WeakMap();
+  const attributeOriginals = new WeakMap();
   const key = 'blatz_language_v1';
   let language = 'fr';
   try { const saved = localStorage.getItem(key); if (['fr','en','es'].includes(saved)) language = saved; } catch (_) {}
@@ -29,10 +66,25 @@
     if (!root || !root.isConnected) return;
     if (root.nodeType === 3) root = root.parentElement;
     if (!root) return;
+    const elements = [root, ...root.querySelectorAll('[placeholder], [aria-label], [title]')];
+    for (const element of elements) {
+      if (!element.getAttribute || element.closest('.discovery-partner, .announcement-card')) continue;
+      for (const attribute of ['placeholder', 'aria-label', 'title']) {
+        const current = element.getAttribute(attribute);
+        if (current === null) continue;
+        let saved = attributeOriginals.get(element);
+        if (!saved) { saved = {}; attributeOriginals.set(element, saved); }
+        const original = saved[attribute] || current;
+        if (!words.has(original)) continue;
+        saved[attribute] = original;
+        const translated = language === 'fr' ? original : words.get(original)[language];
+        if (current !== translated) element.setAttribute(attribute, translated);
+      }
+    }
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
-      if (node.parentElement?.closest('script,style,textarea,.popular-card,.partner-card,[data-interests]')) continue;
+      if (node.parentElement?.closest('script,style,textarea,.popular-card,.partner-card,.discovery-partner,.announcement-card,[data-interests]')) continue;
       if (node.parentElement?.closest('.group-card') && !node.parentElement?.closest('.join-btn')) continue;
       const raw = originals.get(node) || node.data;
       const phrase = raw.trim();
